@@ -30,7 +30,10 @@ Stability 1.3 RC1 targets the unlocked Exynos Galaxy S21 Ultra 5G **SM-G998B** (
 | Stability 1.3 vendor boot | The exact 64 MiB image was flashed via OrangeFox to the existing Stability 1.2 install. Both recovery and Android readbacks matched SHA-256 `556f453c44e8b9982a1765e22221efdcdb75af5a8a0725750d315d0e74a9ac37`. Android unlocked to Home and retained its encrypted data. |
 | Wi-Fi and kernel logs | The update passed three warm reconnects and 30 gateway pings. Median reconnect time was 2.99 seconds. The targeted routine messages fell from 1,432 in the 1.2 sample to zero in the approximately 75-second 1.3 sample. The initial post-boot connection required one Wi-Fi off/on cycle. |
 | Deep suspend and resume | A 90-second unplugged test recorded seven additional successful deep suspends, one failed attempt with `-16`, and zero resume failures. All five gateway pings succeeded after wake. |
-| Combined RC1 ZIP | Clean installation, first boot, Wi-Fi, deep suspend and camera checks for this exact key-free archive still need device qualification in both TWRP and OrangeFox. The earlier full-installer and component tests apply to their specific artifacts. |
+| Combined RC1 ZIP in TWRP | The exact key-free ZIP passed signature verification, a clean install, and partition readback in TWRP 3.7.1_12-Chiclet_v2. First boot reached Welcome with Start visible and both display edges fitting. |
+| Combined RC1 ZIP in OrangeFox | OrangeFox R12.0 Test 11 for `p3s` passed the same checks with this ZIP after Metadata was mounted read-write. Android booted and was reachable over ADB after USB debugging authorization. |
+
+The 29 November 2026 RC1 clean-install tests covered the installer and first boot on one reference handset. Both matched the same ZIP SHA-256 `28fc2eec0fd690c4956bfe146c55bf7e1fa350cad50b2ede9d493ad8e88159e0` and the nine written partitions plus recovery. Post-clean RC1 Wi-Fi, suspend and camera regression testing remains open. [Recovery validation](FLASHING-STABILITY-1.3.md#recovery-validation)
 
 ## Open issues and experiments
 

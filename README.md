@@ -41,7 +41,7 @@ This repository contains the source changes and validation notes from one refere
 
 ## Releases and installation status
 
-**Stability 1.3 RC1** combines the key-free Stability 1.2 installer with the exact device-tested Wi-Fi and PCIe vendor-boot image. The merged ZIP passed offline verification. A clean flash of the exact ZIP on TWRP and OrangeFox is pending. [Changelog](docs/STABILITY-1.3-RELEASE-CANDIDATE.md) · [Prerequisites, local build and flashing instructions](docs/FLASHING-STABILITY-1.3.md)
+**Stability 1.3 RC1** combines the key-free Stability 1.2 installer with the device-tested Wi-Fi and PCIe vendor-boot image. The exact ZIP passed signed clean installs and partition readbacks in TWRP 3.7.1_12-Chiclet_v2 and OrangeFox R12.0 Test 11 on the reference handset. TWRP reached Welcome with Start and both edges visible, and Android booted after the OrangeFox install. [Changelog](docs/STABILITY-1.3-RELEASE-CANDIDATE.md) · [Prerequisites, local build and flashing instructions](docs/FLASHING-STABILITY-1.3.md)
 
 The [Stability 1.2 GitHub release](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5/releases/tag/stability-1.2) provides the source archive and release notes. The tested Stability 1.2 recovery ZIP, **MonsterROM-p3s-SM-G998B-Stability-1.2-DEV-LOCAL.zip**, stays local because it contains proprietary firmware and apps and a tester-specific public ADB key. Its SHA-256 and installation requirements are recorded in the [Stability 1.2 notes](docs/STABILITY-1.2.md).
 
