@@ -2,6 +2,8 @@
 
 **Stability 1.2 DEV LOCAL** passed a clean install on the Exynos Galaxy S21 Ultra **SM-G998B** (`p3s`) on 20 November 2026. Setup Wizard reached One UI Home, all three display modes fit and responded to touch, and Night mode completed a 12-frame capture and saved an openable JPEG. [Stability 1.2 validation and sources](docs/STABILITY-1.2.md)
 
+**Stability 1.3 kernel update** passed device testing on the Stability 1.2 ROM on 29 November 2026. It rebuilds the BCM4389 Wi-Fi and Exynos PCIe modules in-tree and reduces routine kernel logging. [Stability 1.3 sources, build and test results](docs/STABILITY-1.3-KERNEL.md)
+
 This repository contains the source changes and validation notes from one reference handset. The supported model is **SM-G998B**. This is an unofficial port based on MonsterROM and UN1CA, maintained here by **malick186**.
 
 ## Hardware, software and observed behavior
@@ -9,7 +11,7 @@ This repository contains the source changes and validation notes from one refere
 | Area | What the port contains or the reference device demonstrated |
 |---|---|
 | Platform | Galaxy S26 SM-S942B ESSI donor, Android 17 / SDK 37, on S21 Ultra vendor hardware. One UI reports `90500`. MonsterROM describes this as a 9.5 backport based on One UI 9.0, with selected QPR2 components. |
-| Kernel | Linux 5.4.304, Floppy v1.1.2-KN lineage, matched r54 Mali/vendor module set. Clang LTO and CFI enabled; SELinux enforcing. The published resolved kernel config matches the live device. |
+| Kernel | Linux 5.4.304, Floppy v1.1.2-KN lineage, matched r54 Mali/vendor module set. Clang LTO and CFI enabled, with SELinux enforcing on the reference device. The Stability 1.3 update rebuilds two Wi-Fi and PCIe modules in-tree with the same resolved config and module ABI. |
 | Boot and storage | Samsung vendor-boot layout, matched boot, DTBO and verification metadata, Android file-based encryption and target-specific VINTF checks. Keep the kernel and vendor ramdisk together. |
 | Screen and touch | Stability 1.2 passed physical switching and touch checks through Settings in HD+ (720 × 1600 at 320 dpi), FHD+ (1080 × 2400 at 480 dpi) and QHD+ (1440 × 3200 at 640 dpi). The density tracks the selected resolution to keep the interface the same size. |
 | Graphics and camera | Stability 1.2 restores the matched Mali r38p0 stack in place of the r38p1 update. After the clean flash, a Night capture processed all 12 frames, completed denoising and saved a 4000 × 3000 JPEG with `NO_ERROR`. |
@@ -35,10 +37,13 @@ This repository contains the source changes and validation notes from one refere
 | Post-r7 runtime updates | Added the reversible Mali r38p1 experiment and the SBC software encoding workaround. Laptop Bluetooth media playback and reconnect passed during the SBC test. [GPU and ART changes](docs/POST-R7-UPDATES.md) · [SBC test and rollback](docs/BLUETOOTH-SBC-OFFLOAD.md) |
 | **Stability 1.2 DEV LOCAL** | Consolidates the encryption-safe installer staging, active display geometry, proportional resolution profile, and Night camera dependencies with the matched Mali r38p0 stack. Carries forward API 37.0 and the SBC configuration. The complete installer passed the requested clean-install checks on one reference phone. [Validation](docs/STABILITY-1.2.md) |
 | Stability 1.2 playback follow-up (26–27 November 2026) | Completed the 15-clip Vulkan replay and measured the remaining short frame gaps. Isolated a CPU hotplug affinity reset and separate Facebook player and rendering interruptions. The playback issue remains open. [Test results](docs/VIDEO-PLAYBACK-VALIDATION.md#playback-follow-up) |
+| **Stability 1.3 kernel update (29 November 2026)** | Rebuilt the BCM4389 and Exynos PCIe drivers in-tree and suppressed the selected routine logs. The vendor-boot update passed three Wi-Fi reconnects and an unplugged deep-suspend and resume test on the reference device. The first post-boot Wi-Fi connection needed one off/on cycle. [Source and validation](docs/STABILITY-1.3-KERNEL.md) |
 
 ## Releases and installation status
 
 The [Stability 1.2 GitHub release](https://github.com/malick186/S21-Ultra-5g-SM-G998B-Android-17-OneUI-9.5/releases/tag/stability-1.2) provides the source archive and release notes. The tested Stability 1.2 recovery ZIP, **MonsterROM-p3s-SM-G998B-Stability-1.2-DEV-LOCAL.zip**, stays local because it contains proprietary firmware and apps and a tester-specific public ADB key. Its SHA-256 and installation requirements are recorded in the [Stability 1.2 notes](docs/STABILITY-1.2.md).
+
+The Stability 1.3 source update documents the separately tested `vendor_boot` component for the Stability 1.2 ROM. The image and compiled modules stay local. [Build instructions and image checksums](docs/STABILITY-1.3-KERNEL.md#build-the-two-modules)
 
 The [key-free local installer recipe](docs/SHARING-STABILITY-1.2.md) removes
 the tester's ADB authorization and leaves USB debugging under Android's

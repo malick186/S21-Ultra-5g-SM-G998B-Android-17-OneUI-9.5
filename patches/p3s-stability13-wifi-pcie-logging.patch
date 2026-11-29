@@ -1,0 +1,250 @@
+diff --git a/drivers/net/wireless/broadcom/bcmdhd_101_18/dhd_pcie_linux.c b/drivers/net/wireless/broadcom/bcmdhd_101_18/dhd_pcie_linux.c
+index 6a891a3eb..3c6cb56ab 100755
+--- a/drivers/net/wireless/broadcom/bcmdhd_101_18/dhd_pcie_linux.c
++++ b/drivers/net/wireless/broadcom/bcmdhd_101_18/dhd_pcie_linux.c
+@@ -3003,11 +3003,11 @@ bool dhd_runtimepm_state(dhd_pub_t *dhd)
+ 			!DHD_CHECK_CFG_IN_PROGRESS(dhd) && !dhd_os_check_wakelock_all(bus->dhd)) {
+ #ifdef WL_CFG80211
+ 			ps_mode_off_dur = dhd_ps_mode_managed_dur(dhd);
+-			DHD_ERROR(("%s: DHD Idle state!! -  idletime :%d, wdtick :%d, "
++			DHD_ERROR_MEM(("%s: DHD Idle state!! -  idletime :%d, wdtick :%d, "
+ 				"PS mode off dur: %d sec \n", __FUNCTION__,
+ 				bus->idletime, dhd_runtimepm_ms, ps_mode_off_dur));
+ #else
+-			DHD_ERROR(("%s: DHD Idle state!! -  idletime :%d, wdtick :%d \n",
++			DHD_ERROR_MEM(("%s: DHD Idle state!! -  idletime :%d, wdtick :%d \n",
+ 				__FUNCTION__, bus->idletime, dhd_runtimepm_ms));
+ #endif /* WL_CFG80211 */
+ 			bus->bus_wake = 0;
+@@ -3044,7 +3044,7 @@ bool dhd_runtimepm_state(dhd_pub_t *dhd)
+ 			dhd_bus_start_queue(bus);
+ #ifdef RPM_FAST_TRIGGER
+ 			if (dhd->rpm_fast_trigger) {
+-				DHD_ERROR(("%s : reset rpm_fast_trigger\n", __FUNCTION__));
++				DHD_ERROR_MEM(("%s : reset rpm_fast_trigger\n", __FUNCTION__));
+ 				dhd->rpm_fast_trigger = FALSE;
+ 			}
+ #endif /* RPM_FAST_TRIGGER */
+@@ -3078,14 +3078,14 @@ bool dhd_runtimepm_state(dhd_pub_t *dhd)
+ 
+ 			smp_wmb();
+ 			wake_up(&bus->rpm_queue);
+-			DHD_ERROR(("%s : runtime resume ended \n", __FUNCTION__));
++			DHD_ERROR_MEM(("%s : runtime resume ended \n", __FUNCTION__));
+ 			return TRUE;
+ 		} else {
+ 			DHD_GENERAL_UNLOCK(dhd, flags);
+ 			/* Since one of the contexts are busy (TX, IOVAR or RX)
+ 			 * we should not suspend
+ 			 */
+-			DHD_ERROR(("%s : bus active dhd_bus_busy_state:0x%x cfg_in_progress:%d\n",
++			DHD_ERROR_MEM(("%s : bus active dhd_bus_busy_state:0x%x cfg_in_progress:%d\n",
+ 				__FUNCTION__, dhd->dhd_bus_busy_state,
+ 				DHD_CHECK_CFG_IN_PROGRESS(dhd)));
+ 			return FALSE;
+diff --git a/drivers/pci/controller/dwc/pcie-exynos-host-v0.c b/drivers/pci/controller/dwc/pcie-exynos-host-v0.c
+index 7017acbf5..f34bd8045 100755
+--- a/drivers/pci/controller/dwc/pcie-exynos-host-v0.c
++++ b/drivers/pci/controller/dwc/pcie-exynos-host-v0.c
+@@ -586,7 +586,7 @@ static int exynos_pcie_set_l1ss(int enable, struct pcie_port *pp, int id)
+ 		return -EINVAL;
+ 	}
+ 
+-	dev_info(pci->dev, "%s: START (state = 0x%x, id = 0x%x, enable = %d)\n",
++	dev_dbg(pci->dev, "%s: START (state = 0x%x, id = 0x%x, enable = %d)\n",
+ 			__func__, exynos_pcie->l1ss_ctrl_id_state, id, enable);
+ 	spin_lock_irqsave(&exynos_pcie->conf_lock, flags);
+ 	if (exynos_pcie->state != STATE_LINK_UP || exynos_pcie->atu_ok == 0) {
+@@ -617,25 +617,25 @@ static int exynos_pcie_set_l1ss(int enable, struct pcie_port *pp, int id)
+ 				exynos_pcie_rd_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, &val);
+ 				val |= PORT_LINK_L1SS_ENABLE;
+ 				exynos_pcie_wr_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, val);
+-				dev_err(pci->dev, "Enable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
++				dev_dbg(pci->dev, "Enable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
+ 
+ 				/* EP L1ss Enable */
+ 				pci_read_config_dword(ep_pci_dev, WIFI_L1SS_CONTROL, &val);
+ 				val |= WIFI_ALL_PM_ENABEL;
+ 				pci_write_config_dword(ep_pci_dev, WIFI_L1SS_CONTROL, val);
+-				dev_err(pci->dev, "Enable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
++				dev_dbg(pci->dev, "Enable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
+ 			} else {
+ 				/* RC L1ss Enable */
+ 				exynos_pcie_rd_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, &val);
+ 				val |= PORT_LINK_L12_ENABLE;
+ 				exynos_pcie_wr_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, val);
+-				dev_err(pci->dev, "Enable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
++				dev_dbg(pci->dev, "Enable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
+ 
+ 				/* EP L1ss Enable */
+ 				pci_read_config_dword(ep_pci_dev, exynos_pcie->ep_l1ss_ctrl1_off, &val);
+ 				val |= (WIFI_ASPM_L12_EN | WIFI_PCIPM_L12_EN);
+ 				pci_write_config_dword(ep_pci_dev, exynos_pcie->ep_l1ss_ctrl1_off, val);
+-				dev_err(pci->dev, "Enable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
++				dev_dbg(pci->dev, "Enable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
+ 			}
+ 
+ 			/* RC ASPM Enable */
+@@ -696,24 +696,24 @@ static int exynos_pcie_set_l1ss(int enable, struct pcie_port *pp, int id)
+ 				pci_read_config_dword(ep_pci_dev, WIFI_L1SS_CONTROL, &val);
+ 				val &= ~(WIFI_ALL_PM_ENABEL);
+ 				pci_write_config_dword(ep_pci_dev, WIFI_L1SS_CONTROL, val);
+-				dev_err(pci->dev, "Disable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
++				dev_dbg(pci->dev, "Disable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
+ 			} else {
+ 				/* EP L1ss Disable */
+ 				pci_read_config_dword(ep_pci_dev, exynos_pcie->ep_l1ss_ctrl1_off, &val);
+ 				val &= ~(WIFI_ALL_PM_ENABEL);
+ 				pci_write_config_dword(ep_pci_dev, exynos_pcie->ep_l1ss_ctrl1_off, val);
+-				dev_err(pci->dev, "Disable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
++				dev_dbg(pci->dev, "Disable L1ss: EP L1SS_CONTROL = 0x%x\n", val);
+ 			}
+ 
+ 			/* RC L1ss Disable */
+ 			exynos_pcie_rd_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, &val);
+ 			val &= ~(PORT_LINK_L1SS_ENABLE);
+ 			exynos_pcie_wr_own_conf(pp, PCIE_LINK_L1SS_CONTROL, 4, val);
+-			dev_err(pci->dev, "Disable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
++			dev_dbg(pci->dev, "Disable L1ss: L1SS_CONTROL (RC_read)=0x%x\n", val);
+ 		}
+ 	}
+ 	spin_unlock_irqrestore(&exynos_pcie->conf_lock, flags);
+-	dev_info(pci->dev, "%s: END (state = 0x%x, id = 0x%x, enable = %d)\n",
++	dev_dbg(pci->dev, "%s: END (state = 0x%x, id = 0x%x, enable = %d)\n",
+ 			__func__, exynos_pcie->l1ss_ctrl_id_state, id, enable);
+ 	return 0;
+ }
+@@ -1392,8 +1392,12 @@ static int exynos_pcie_establish_link(struct pcie_port *pp)
+ 
+ 	/* set #PERST high */
+ 	gpio_set_value(exynos_pcie->perst_gpio, 1);
+-	dev_info(dev, "%s: Set PERST to HIGH, gpio val = %d\n",
+-			__func__, gpio_get_value(exynos_pcie->perst_gpio));
++	{
++		int perst = gpio_get_value(exynos_pcie->perst_gpio);
++
++		dev_dbg(dev, "%s: Set PERST to HIGH, gpio val = %d\n",
++			__func__, perst);
++	}
+ 	if (exynos_pcie->ep_ver == 0x04389) {
+ 		dev_dbg(dev, "ep_ver: 0x%x (usleep 20~22ms)\n", exynos_pcie->ep_ver);
+ 		usleep_range(20000, 22000);
+@@ -1426,11 +1430,13 @@ static int exynos_pcie_establish_link(struct pcie_port *pp)
+ 	}
+ 
+ 	{
+-		dev_info(dev, "2) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
+-				readl(exynos_pcie->dbg_pmu1),
+-				exynos_sysreg_read(exynos_pcie,	PCIE_WIFI0_PCIE_PHY_CONTROL),
+-				readl(exynos_pcie->dbg_pmu2),
+-				readl(exynos_pcie->phy_base + 0xBC));
++		u32 tcxo_far = readl(exynos_pcie->dbg_pmu1);
++		u32 lane = exynos_sysreg_read(exynos_pcie, PCIE_WIFI0_PCIE_PHY_CONTROL);
++		u32 isol = readl(exynos_pcie->dbg_pmu2);
++		u32 pll_lock = readl(exynos_pcie->phy_base + 0xBC);
++
++		dev_dbg(dev, "2) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
++			tcxo_far, lane, isol, pll_lock);
+ 	}
+ 
+ 	/* setup root complex */
+@@ -2917,7 +2923,7 @@ void exynos_pcie_config_l1ss_bcm_wifi(struct pcie_port *pp)
+ 	u32 exp_cap_off = PCIE_CAP_OFFSET;
+ 	u32 val;
+ 
+-	dev_info(pci->dev, "%s: +++\n", __func__);
++	dev_dbg(pci->dev, "%s: +++\n", __func__);
+ 
+ 	ep_pci_dev = exynos_pcie_get_pci_dev(pp);
+ 	if (ep_pci_dev == NULL) {
+@@ -2968,7 +2974,7 @@ void exynos_pcie_config_l1ss_bcm_wifi(struct pcie_port *pp)
+ 			WIFI_ASPM_L1_ENTRY_EN;
+ 		pci_write_config_dword(ep_pci_dev, WIFI_L1SS_LINKCTRL, val);
+ 
+-		dev_err(pci->dev, "l1ss enabled(0x%x)\n",
++		dev_dbg(pci->dev, "l1ss enabled(0x%x)\n",
+ 				exynos_pcie->l1ss_ctrl_id_state);
+ 	} else {
+ 		pci_read_config_dword(ep_pci_dev, WIFI_L1SS_LINKCTRL, &val);
+@@ -2981,10 +2987,10 @@ void exynos_pcie_config_l1ss_bcm_wifi(struct pcie_port *pp)
+ 		val &= ~PCI_EXP_LNKCTL_ASPMC;
+ 		exynos_pcie_wr_own_conf(pp, exp_cap_off + PCI_EXP_LNKCTL,
+ 				4, val);
+-		dev_info(pci->dev, "l1ss disabled(0x%x)\n",
++		dev_dbg(pci->dev, "l1ss disabled(0x%x)\n",
+ 				exynos_pcie->l1ss_ctrl_id_state);
+ 	}
+-	dev_info(pci->dev, "%s: ---\n", __func__);
++	dev_dbg(pci->dev, "%s: ---\n", __func__);
+ }
+ 
+ void exynos_pcie_config_l1ss_common(struct pcie_port *pp)
+@@ -3129,7 +3135,7 @@ int exynos_pcie_poweron(int ch_num)
+ 	struct irq_desc *exynos_pcie_desc = irq_to_desc(pp->irq);
+ 	unsigned long flags;
+ 
+-	dev_info(pci->dev, "%s, start of poweron, pcie state: %d\n", __func__,
++	dev_dbg(pci->dev, "%s, start of poweron, pcie state: %d\n", __func__,
+ 							 exynos_pcie->state);
+ 
+ 	if (exynos_pcie->shutdown == 1) {
+@@ -3203,11 +3209,13 @@ int exynos_pcie_poweron(int ch_num)
+ 		udelay(100);
+ 
+ 		{
+-			dev_info(pci->dev, "1) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
+-					readl(exynos_pcie->dbg_pmu1),
+-					exynos_sysreg_read(exynos_pcie,	PCIE_WIFI0_PCIE_PHY_CONTROL),
+-					readl(exynos_pcie->dbg_pmu2),
+-					readl(exynos_pcie->phy_base + 0xBC));
++			u32 tcxo_far = readl(exynos_pcie->dbg_pmu1);
++			u32 lane = exynos_sysreg_read(exynos_pcie, PCIE_WIFI0_PCIE_PHY_CONTROL);
++			u32 isol = readl(exynos_pcie->dbg_pmu2);
++			u32 pll_lock = readl(exynos_pcie->phy_base + 0xBC);
++
++			dev_dbg(pci->dev, "1) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
++				tcxo_far, lane, isol, pll_lock);
+ 		}
+ 
+ 		/* Enable history buffer */
+@@ -3286,11 +3294,13 @@ int exynos_pcie_poweron(int ch_num)
+ 			}
+ 
+ 			{
+-				dev_info(pci->dev, "3) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
+-						readl(exynos_pcie->dbg_pmu1),
+-						exynos_sysreg_read(exynos_pcie,	PCIE_WIFI0_PCIE_PHY_CONTROL),
+-						readl(exynos_pcie->dbg_pmu2),
+-						readl(exynos_pcie->phy_base + 0xBC));
++				u32 tcxo_far = readl(exynos_pcie->dbg_pmu1);
++				u32 lane = exynos_sysreg_read(exynos_pcie, PCIE_WIFI0_PCIE_PHY_CONTROL);
++				u32 isol = readl(exynos_pcie->dbg_pmu2);
++				u32 pll_lock = readl(exynos_pcie->phy_base + 0xBC);
++
++				dev_dbg(pci->dev, "3) TCXO_FAR: 0x%x, Lane0: 0x%x, isol: 0x%x, PLL Lock: 0x%x\n",
++					tcxo_far, lane, isol, pll_lock);
+ 			}
+ 
+ 			pci_restore_state(exynos_pcie->pci_dev);
+@@ -3300,7 +3310,7 @@ int exynos_pcie_poweron(int ch_num)
+ 		}
+ 	}
+ 
+-	dev_info(pci->dev, "%s, end, D sate: 0x%x, GEN%d (MAX GEN%d), pcie state: %d\n", __func__,
++	dev_dbg(pci->dev, "%s, end, D sate: 0x%x, GEN%d (MAX GEN%d), pcie state: %d\n", __func__,
+ 			exynos_pcie->dstate, exynos_pcie->current_speed, exynos_pcie->max_link_speed,
+ 			exynos_pcie->state);
+ 
+@@ -3381,9 +3391,9 @@ void exynos_pcie_poweroff(int ch_num)
+ 		val &= ~(PCS_LANE0_ENABLE);
+ 		exynos_sysreg_write(exynos_pcie, val,
+ 				PCIE_WIFI0_PCIE_PHY_CONTROL);
+-		dev_info(pci->dev, "%s: force disable Lane0: 0x%x, state: %x\n", __func__,
+-				exynos_sysreg_read(exynos_pcie,	PCIE_WIFI0_PCIE_PHY_CONTROL),
+-				exynos_pcie->state);
++		val = exynos_sysreg_read(exynos_pcie, PCIE_WIFI0_PCIE_PHY_CONTROL);
++		dev_dbg(pci->dev, "%s: force disable Lane0: 0x%x, state: %x\n",
++			__func__, val, exynos_pcie->state);
+ 
+ 		spin_unlock_irqrestore(&exynos_pcie->reg_lock, flags1);
+ 

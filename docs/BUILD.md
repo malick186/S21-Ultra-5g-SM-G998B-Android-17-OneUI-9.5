@@ -2,6 +2,8 @@
 
 The release was assembled from a hash-pinned r5 installer and the fixes retained on the reference SM-G998B. The public checkout contains patches, scripts, kernel configuration and test material. Reassembly also requires the binary inputs below. A build starting only from the public checkout has not been demonstrated.
 
+The later Stability 1.3 Wi-Fi and PCIe update has a separate in-tree module recipe for the pinned Stability 1.2 kernel build. [Stability 1.3 kernel build and validation](STABILITY-1.3-KERNEL.md#build-the-two-modules)
+
 ## Prepare the two source trees
 
 Use Linux with Git, Bash, Python 3.11 or newer, Brotli, OpenSSL and the MonsterROM Java/signapk build environment. Use a fresh destination. The helper checks out the two pinned upstream commits and stages the local patches; inspect them with `git diff --cached` inside each checkout.

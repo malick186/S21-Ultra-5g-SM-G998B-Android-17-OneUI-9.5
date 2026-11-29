@@ -1,0 +1,23 @@
+{
+  "model": "SM-G998B",
+  "device": "p3s",
+  "reference_firmware": "G998BXXSJHZC2",
+  "baseline": "Stability 1.2 DEV LOCAL",
+  "kernel_repository": "https://github.com/FlopKernel-Series/flop_exynos2100_kernel.git",
+  "kernel_commit": "113ce9d986f74e1526981324ec164e4d90930071",
+  "kernel_release": "5.4.304-Floppy-v1.1.2-KN-g113ce9d986f7-dirty",
+  "toolchain_release": "clang-r596125",
+  "toolchain_build_id": "15682573",
+  "base_patch_sha256": "f636d8a7f90dbd424629679cc1a0c5dec5c2876fe98e40f16c1d7357befa423d",
+  "logging_patch_sha256": "be8cbdfcddaf3a5f2d793ce2209f4685f3263a7c922ec467970d9cb77ea4b536",
+  "resolved_config_lf_sha256": "fddd29aedb9eaeb3afd8f679f7d0ffb38ad24d10acd094aa5401b0b0d50023a3",
+  "baseline_module_symvers_sha256": "259a048f6745184d049b84a80ed2f5298794f8f41c0b5509d3d0b164910e1404",
+  "baseline_boot_sha256": "31c2b8537e171376c6b1b176ab25720e02a9acca929d067697db398059d533f9",
+  "baseline_vendor_boot_sha256": "e29054b0d9fd5193020f83edb4d40cfd0bd5cbe2509c078a6def236b5616582d",
+  "device_tested_vendor_boot_sha256": "556f453c44e8b9982a1765e22221efdcdb75af5a8a0725750d315d0e74a9ac37",
+  "device_tested_vendor_boot_bytes": 67108864,
+  "device_tested_in_tree_modules": {
+    "dhd_bcm4389.ko": "17185759a4a16bd6c3e2e7913492b3be70ca0a92f884cdca31e9bcc914a44ca0",
+    "pcie-exynos-host-v0.ko": "1878580959bc9d46b1c1e2d092f3b6ae484c92bb15d12257898ca668d4d803f6"
+  }
+}
