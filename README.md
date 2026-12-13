@@ -6,6 +6,8 @@
 
 This repository contains the source changes and validation notes from one reference handset. The supported model is **SM-G998B**. This is an unofficial port based on MonsterROM and UN1CA, maintained here by **malick186**.
 
+**Stability 1.3 BZL3 Candidate (local)** is a selective donor-library refresh over RC2, not a full BZL3 firmware or security update. Its reported clean install reached One UI Home, but clips 1–13 still stuttered while clips 14–15 played smoothly. It remains a candidate; the exact recovery and partition-readback record needs to be matched to the tested ZIP. The full ZIP stays local. [Candidate provenance and validation](docs/STABILITY-1.3-BZL3-CANDIDATE.md)
+
 ## Hardware, software and observed behavior
 
 | Area | What the port contains or the reference device demonstrated |
@@ -17,7 +19,7 @@ This repository contains the source changes and validation notes from one refere
 | Graphics and camera | Stability 1.2 restores the matched Mali r38p0 stack in place of the r38p1 update. After the clean flash, a Night capture processed all 12 frames, completed denoising and saved a 4000 × 3000 JPEG with `NO_ERROR`. |
 | Unlock and telephony | A private PIN opened credential-encrypted storage and One UI Home after restart. The S21 stock VaultKeeper client and HIDL library were restored ahead of framework startup. Slot 1 registered on LTE. 5G registration, payment certification and broad carrier compatibility remain unverified. |
 | Root and performance | KernelSU Next root worked on the reference phone. System UI uses its original APK. Grouped-notification remeasurement and occasional missed frames remain measurable at QHD+. |
-| Video playback | All 15 local clips completed uninterrupted at FHD+, 480 dpi and fixed 60 Hz on Vulkan. Short frame-pacing hitches and intermittent Facebook stutter remain. [Video playback validation](docs/VIDEO-PLAYBACK-VALIDATION.md) |
+| Video playback | In the BZL3 Candidate run, the owner reported stutter in local clips 1–13 while audio continued and clips 14–15 played smoothly. The issue remains open. Earlier playback measurements are not a pass for this candidate. [Video playback validation](docs/VIDEO-PLAYBACK-VALIDATION.md) |
 
 ## Version history
 
@@ -38,8 +40,11 @@ This repository contains the source changes and validation notes from one refere
 | **Stability 1.2 DEV LOCAL** | Consolidates the encryption-safe installer staging, active display geometry, proportional resolution profile, and Night camera dependencies with the matched Mali r38p0 stack. Carries forward API 37.0 and the SBC configuration. The complete installer passed the requested clean-install checks on one reference phone. [Validation](docs/STABILITY-1.2.md) |
 | Stability 1.2 playback follow-up (26–27 November 2026) | Completed the 15-clip Vulkan replay and measured the remaining short frame gaps. Isolated a CPU hotplug affinity reset and separate Facebook player and rendering interruptions. The playback issue remains open. [Test results](docs/VIDEO-PLAYBACK-VALIDATION.md#playback-follow-up) |
 | **Stability 1.3 kernel update (29 November 2026)** | Rebuilt the BCM4389 and Exynos PCIe drivers in-tree and suppressed the selected routine logs. The vendor-boot update passed three Wi-Fi reconnects and an unplugged deep-suspend and resume test on the reference device. The first post-boot Wi-Fi connection needed one off/on cycle. [Source and validation](docs/STABILITY-1.3-KERNEL.md) |
+| **Stability 1.3 BZL3 Candidate (local)** | Selectively adopts two SM-S942B BZL3 donor libraries over the RC2 base. The build identity and patch level remain unchanged. The reported 15-clip playback test still stuttered on clips 1–13; 14–15 played smoothly. The full ZIP remains local, and the exact artifact-to-device recovery/readback record needs reconciliation. [Candidate notes](docs/STABILITY-1.3-BZL3-CANDIDATE.md) |
 
 ## Releases and installation status
+
+**Stability 1.3 BZL3 Candidate** is a locally held, signed recovery ZIP—not a public binary release. Host signature and payload-integrity checks passed. A user-reported clean install reached Home, but the embedded receipt still says device and recovery testing are pending; the exact artifact-to-device record must be reconciled before publication. Its video stutter remains open. [Candidate notes and provenance](docs/STABILITY-1.3-BZL3-CANDIDATE.md) · [Machine-readable receipt](docs/stability13-bzl3-candidate.json)
 
 **Stability 1.3 RC1** combines the key-free Stability 1.2 installer with the device-tested Wi-Fi and PCIe vendor-boot image. The exact ZIP passed signed clean installs and partition readbacks in TWRP 3.7.1_12-Chiclet_v2 and OrangeFox R12.0 Test 11 on the reference handset. TWRP reached Welcome with Start and both edges visible, and Android booted after the OrangeFox install. [Changelog](docs/STABILITY-1.3-RELEASE-CANDIDATE.md) · [Prerequisites, local build and flashing instructions](docs/FLASHING-STABILITY-1.3.md)
 

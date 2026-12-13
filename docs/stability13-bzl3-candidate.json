@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "version": "stability-1.3-bzl3-candidate-local",
+  "release_status": "candidate-local",
+  "target": {
+    "device": "p3s",
+    "model": "SM-G998B",
+    "required_firmware": "G998BXXSJHZC2",
+    "bootloader_revision": 19
+  },
+  "artifact": {
+    "filename": "MonsterROM-p3s-SM-G998B-Stability-1.3-BZL3-Candidate-LOCAL.zip",
+    "sha256": "928a8e199f53b1dd919a359546cac2bd16d773df64c3e1dc4b8fabfde30b300e",
+    "bytes": 8688749929,
+    "public_download": false,
+    "host_cms_signature_verified": true,
+    "zip_entry_hashes_verified": true,
+    "partition_payload_hashes_verified": true
+  },
+  "base": {
+    "version": "Stability 1.3 RC2",
+    "sha256": "28fc2eec0fd690c4956bfe146c55bf7e1fa350cad50b2ede9d493ad8e88159e0"
+  },
+  "donor": {
+    "model": "SM-S942B",
+    "region": "INS",
+    "build": "S942BXXS7BZL3",
+    "archive_sha256": "7b35c2554c300cdf6e1a244e0b15a86388cb7d1b4e227ab58e41420a8653380b",
+    "scope": "two selected system libraries; not a full donor base"
+  },
+  "adopted_libraries": [
+    {
+      "path": "system/lib64/libpng.so",
+      "sha256": "d3bba0b38f0f0a70736a2f2dc5b040eef0c38a0ec124afe1cd75d52ff2868f74"
+    },
+    {
+      "path": "system/lib64/libvorbisidec.so",
+      "sha256": "84aa92d6c6e3cbfac7733ec333f7c405f6abbaa1d7cbc098abb516a0def7c01e"
+    }
+  ],
+  "active_build_identity": {
+    "fingerprint": "samsung/m1sxxx/essi:17/CP4A.261005.017/S942BXXU5CZJJ:user/release-keys",
+    "incremental": "S942BXXU5CZJJ",
+    "android_release": "17",
+    "sdk": 37,
+    "security_patch": "2026-10-05"
+  },
+  "inherited_fixes": [
+    "API 37.0 compatibility correction",
+    "Stability 1.3 in-tree Wi-Fi and PCIe modules",
+    "proportional HD+/FHD+/QHD+ display profiles",
+    "Mali r38p0 stack",
+    "SBC software A2DP encoding default",
+    "optional HyPer/TABoost archive, not activated by installer"
+  ],
+  "root": {
+    "boot_image_sha256": "31c2b8537e171376c6b1b176ab25720e02a9acca929d067697db398059d533f9",
+    "kernelsu_capable": true,
+    "magisk_included": false,
+    "personalized_adb_key_included": false,
+    "adb_enabled_by_installer": false
+  },
+  "device_validation": {
+    "clean_install": {
+      "reported_result": "One UI Home reached",
+      "exact_artifact_hash_matched_on_device": false,
+      "recovery_name_and_version_recorded": false,
+      "partition_readback_recorded": false,
+      "receipt_status": "pending"
+    },
+    "video_15_clip_run": {
+      "reported_stuttering_clip_numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+      "reported_smooth_clip_numbers": [14, 15],
+      "audio_continued_during_stutter": true,
+      "fix_confirmed": false
+    },
+    "display_scaling": {
+      "receipt_reports_edge_fit_and_touch_for": [
+        "QHD+ 1440x3200 at 640 dpi",
+        "FHD+ 1080x2400 at 480 dpi",
+        "HD+ 720x1600 at 320 dpi"
+      ],
+      "exact_bzl3_artifact_hash_tied_to_device_test": false
+    },
+    "night_camera": {
+      "receipt_reports_frames": "16/16",
+      "receipt_reports_jpeg_opened": true,
+      "exact_bzl3_artifact_hash_tied_to_device_test": false
+    }
+  },
+  "open_issues": [
+    "video stutter on clips 1-13",
+    "artifact-specific recovery and partition readback record",
+    "SIM call and two-way audio regression test",
+    "cold-boot Wi-Fi auto-join and longer suspend/standby tests",
+    "Language Core, Call Screening and live incoming Text Call compatibility",
+    "car Bluetooth media audio and Bluetooth call audio"
+  ],
+  "privacy": {
+    "known_tester_marker_scan": "no match among scanned known markers",
+    "manual_review": "generic build-host-like pattern flagged in inherited Samsung SecSettings.apk",
+    "binary_distribution": "withheld; includes proprietary firmware and applications"
+  },
+  "install_data_policy": "Clean install requires Format Data and erases internal storage."
+}
